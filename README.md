@@ -4,7 +4,7 @@ A modular C++17 CPU-scheduling simulator for comparing classical scheduling poli
 
 ## Overview
 
-The simulator models processes with arrival time, burst time, remaining time, priority, waiting time, and age. It executes workloads and reports scheduling metrics so that different policies can be compared under the same generated workload.
+The simulator models processes with arrival time, burst time, remaining time, priority, waiting time, and age. It executes workloads and reports scheduling metrics so that different policies can be compared under generated workloads.
 
 Implemented scheduling policies in the supplied source:
 
@@ -33,11 +33,10 @@ The simulator also records execution data, creates pairwise scheduling examples,
 ├── workloads/
 │   └── sample.txt           # Small example workload
 ├── benchmark.csv            # Example benchmark output
-├── training_data.csv        # Example per-time-step execution log
-└── pairwise_dataset.csv     # Pairwise scheduler-decision dataset
+└── requirements.txt         # Python dependencies
 ```
 
-Generated executables, object files, and serialized model binaries are intentionally not tracked. Run the training script to regenerate a model locally.
+Generated datasets, executables, object files, plots, and serialized model binaries are not tracked. The simulator can regenerate the CSV datasets; the visualization script regenerates the plots; and the training script regenerates the model.
 
 ## Requirements
 
@@ -49,7 +48,7 @@ Generated executables, object files, and serialized model binaries are intention
 Install the Python dependencies:
 
 ```bash
-python -m pip install pandas scikit-learn joblib matplotlib
+python -m pip install -r requirements.txt
 ```
 
 ## Build and run the C++ simulator
@@ -68,22 +67,22 @@ Run the executable:
 ./build/SmartSched
 
 # Windows (multi-config generators)
-.\build\Release\SmartSched.exe
+.\\build\\Release\\SmartSched.exe
 ```
 
 The demo generates workloads of 10, 50, 100, 500, and 1,000 processes and prints average waiting time, average turnaround time, CPU utilization, context switches, and maximum waiting time for each configured scheduler.
 
-The benchmark/export code writes `benchmark.csv` in the process working directory. The simulator also records per-step execution data in `training_data.csv`; decision recording writes pairwise examples to `pairwise_dataset.csv`. These files are outputs and may be overwritten when the program runs, so keep copies of any results you want to preserve.
+The benchmark/export code writes `benchmark.csv` in the process working directory. The simulator also records per-step execution data in `training_data.csv`; the decision recorder writes pairwise examples to `pairwise_dataset.csv`. These are generated outputs and are ignored by Git so they do not accidentally add large, machine-specific datasets to commits.
 
 ## Train the Python classifier
 
-The training script expects `pairwise_dataset.csv` at the repository root:
+Run the C++ simulator first to generate `pairwise_dataset.csv`. Then run:
 
 ```bash
 python python/train.py
 ```
 
-It separates `A_is_better` as the target, performs a stratified 80/20 train/test split (random state 42), fits a 300-estimator `RandomForestClassifier`, and prints accuracy, a classification report, a confusion matrix, and feature importances. The serialized model is saved as `python/pairwise_scheduler.pkl` and is ignored by Git.
+The training script separates `A_is_better` as the target, performs a stratified 80/20 train/test split (random state 42), fits a 300-estimator `RandomForestClassifier`, and prints accuracy, a classification report, a confusion matrix, and feature importances. The serialized model is saved as `python/pairwise_scheduler.pkl` and is ignored by Git.
 
 To use the trained model from the C++ simulator, an inference interface still needs to be implemented; that connection is not present in the current source.
 
@@ -114,8 +113,6 @@ For example:
 ```
 
 ## Metrics
-
-The simulator reports:
 
 | Metric | Meaning |
 |---|---|

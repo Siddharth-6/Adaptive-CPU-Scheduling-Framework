@@ -1,4 +1,4 @@
-# Generated build output, binaries, and local development files
+# Build output and compiled binaries
 /build/
 cmake-build-*/
 CMakeFiles/
@@ -18,7 +18,10 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Trained model artifacts (regenerate with python/train.py)
+# Generated datasets and trained models
+pairwise_dataset.csv
+training_data.csv
+scheduling_dataset.csv
 *.pkl
 *.joblib
 
