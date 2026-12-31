@@ -1,0 +1,28 @@
+# Generated build output, binaries, and local development files
+/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Trained model artifacts (regenerate with python/train.py)
+*.pkl
+*.joblib
+
+# Local secrets
+.env
+.env.*
+!.env.example
